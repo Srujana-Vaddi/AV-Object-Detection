@@ -1,0 +1,11 @@
+frame,environment,active_sensors,objects_3d,latency_ms
+1,day,"camera,lidar,radar",8,2134.95
+2,day,"camera,lidar,radar",23,479.82
+3,day,"camera,lidar,radar",10,452.52
+4,day,"camera,lidar,radar",24,455.4
+5,day,"camera,lidar,radar",6,460.34
+6,day,"camera,lidar,radar",8,461.56
+7,day,"camera,lidar,radar",6,457.62
+8,night,"camera,lidar,radar",4,457.53
+9,rain,"camera,lidar,radar",13,474.78
+10,night,"camera,lidar,radar",12,552.42
