@@ -1,0 +1,65 @@
+# Multi-Sensor Perception Configuration (Slide 43 Methodology)
+
+sensors:
+  camera:
+    channel: "CAM_FRONT"
+    image_size: [640, 640]
+    normalize_mean: [0.485, 0.456, 0.406]
+    normalize_std: [0.229, 0.224, 0.225]
+  lidar:
+    channel: "LIDAR_TOP"
+    max_range_m: 80.0
+    min_range_m: 1.0
+  radar:
+    channel: "RADAR_FRONT"
+    max_range_m: 100.0
+
+chameleon:
+  entropy:
+    camera_bins: 256
+    lidar_voxel_size: 1.0
+    radar_doppler_threshold: 0.2
+  shapley:
+    # Environmental factors assessed from scene metadata: lighting (day/night), weather (clear/rain)
+    day_weights:
+      camera: 0.50
+      lidar: 0.35
+      radar: 0.15
+    night_weights:
+      camera: 0.20
+      lidar: 0.55
+      radar: 0.25
+    rain_weights:
+      camera: 0.25
+      lidar: 0.35
+      radar: 0.40
+  moe_gating:
+    # Sensor combination candidate experts
+    combinations:
+      - "CAM_ONLY"
+      - "CAM_LIDAR"
+      - "CAM_RADAR"
+      - "CAM_LIDAR_RADAR"
+    temperature: 1.0
+
+yolo:
+  models:
+    yolov9: "yolov9c.pt"
+    yolov10: "yolov10s.pt"
+    yolo11: "yolo11s.pt"
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  target_classes:
+    - 0   # person / pedestrian
+    - 1   # bicycle / cyclist
+    - 2   # car
+    - 3   # motorcycle
+    - 5   # bus
+    - 7   # truck
+    - 9   # traffic light
+    - 11  # stop sign
+
+fusion:
+  frustum_expand_ratio: 0.15
+  min_lidar_points_per_box: 3
+  radar_association_radius_m: 3.5
